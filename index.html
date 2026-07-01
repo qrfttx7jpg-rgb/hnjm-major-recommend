@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>河南经贸职业学院 · 专业推荐系统</title>
+    <style>
+        :root {
+            --primary: #1a56db;
+            --primary-light: #3b82f6;
+            --primary-dark: #1e3a8a;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #64748b;
+            --border: #e2e8f0;
+            --radius: 12px;
+            --shadow: 0 4px 24px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* ===== Header ===== */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: #fff;
+            padding: 0;
+        }
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 24px 36px;
+        }
+        .header-inner h1 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .header-inner h1 span { color: var(--accent-light); }
+        .header-inner p {
+            margin-top: 8px;
+            font-size: 15px;
+            opacity: 0.9;
+        }
+        .header-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(4px);
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-top: 10px;
+        }
+
+        /* ===== Container ===== */
+        .container { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+        /* ===== Card ===== */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 32px;
+            margin-bottom: 24px;
+            transition: box-shadow .2s;
+        }
+        .card:hover { box-shadow: var(--shadow-lg); }
+        .card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h2 .icon { font-size: 24px; }
+
+        /* ===== Form ===== */
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+        .form-group input,
+        .form-group select {
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border .2s;
+            background: #fff;
+            color: var(--text);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(59,130,246,0.15);
+        }
+        .form-group .hint {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: #fff;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59,130,246,0.4);
+        }
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .form-actions {
+            grid-column: 1 / -1;
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        /* ===== Score / Category Tags ===== */
+        .score-display {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .score-stat {
+            background: #f8fafc;
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+        .score-stat .value {
+            font-size: 28px;
+            font-weight: 700;
+        }
+        .score-stat .value.high { color: var(--success); }
+        .score-stat .value.mid { color: var(--accent); }
+        .score-stat .value.low { color: var(--danger); }
+        .score-stat .label { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+        .tag {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+        .tag-success { background: #d1fae5; color: #065f46; }
+        .tag-warning { background: #fef3c7; color: #92400e; }
+        .tag-danger { background: #fee2e2; color: #991b1b; }
+        .tag-info { background: #dbeafe; color: #1e40af; }
+
+        /* ===== Progress Bar ===== */
+        .progress-bar {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 6px 0;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width .6s ease;
+        }
+        .fill-green { background: linear-gradient(90deg, #10b981, #34d399); }
+        .fill-yellow { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
+        .fill-red { background: linear-gradient(90deg, #ef4444, #f87171); }
+        .fill-blue { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+
+        /* ===== Major Cards ===== */
+        .major-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+        }
+        .major-card {
+            background: #fff;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            transition: all .2s;
+            cursor: pointer;
+            position: relative;
+        }
+        .major-card:hover {
+            border-color: var(--primary-light);
+            box-shadow: 0 4px 16px rgba(59,130,246,0.1);
+        }
+        .major-card.recommended {
+            border-color: var(--accent);
+            background: linear-gradient(135deg, #fffbeb 0%, #fff 100%);
+        }
+        .major-card .badge-rec {
+            position: absolute;
+            top: -8px;
+            right: 16px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 3px 12px;
+            border-radius: 4px;
+        }
+        .major-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        .major-card .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+        .major-card .detail-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 13px;
+        }
+        .major-card .detail-row:last-child { border: none; }
+        .major-card .detail-row .dlabel { color: var(--text-secondary); }
+        .major-card .detail-row .dvalue { font-weight: 500; }
+        .major-card .expand {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+        .major-card .expand.show { display: block; }
+        .major-card .expand p { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+        .major-card .expand ul { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+        .major-card .expand ul li {
+            background: #f1f5f9;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .major-card .prob-display {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        /* ===== Loading ===== */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 60px 0;
+        }
+        .loading.show { display: block; }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin .8s linear infinite;
+            margin: 0 auto 16px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ===== Empty / No Result ===== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+        .empty-state .icon { font-size: 64px; margin-bottom: 16px; }
+
+        /* ===== Section Toggle ===== */
+        .section-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .section-tab {
+            padding: 8px 20px;
+            border-radius: 8px;
+            border: 2px solid var(--border);
+            background: #fff;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all .2s;
+            color: var(--text-secondary);
+        }
+        .section-tab.active {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+        }
+        .section-tab:hover { border-color: var(--primary-light); }
+
+        .section-content { display: none; }
+        .section-content.active { display: block; }
+
+        /* ===== Timeline ===== */
+        .timeline { position: relative; padding-left: 32px; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+        .timeline-item { position: relative; margin-bottom: 20px; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -24px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+        .timeline-item .year { font-weight: 600; color: var(--primary); }
+        .timeline-item .score-line { display: flex; gap: 24px; font-size: 13px; margin-top: 4px; }
+        .timeline-item .score-line span { color: var(--text-secondary); }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .header-inner { padding: 28px 16px 24px; }
+            .header-inner h1 { font-size: 22px; }
+            .container { padding: 16px; }
+            .card { padding: 20px 16px; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-actions { flex-direction: column; }
+            .btn { width: 100%; }
+            .major-grid { grid-template-columns: 1fr; }
+            .score-display { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 480px) {
+            .score-display { grid-template-columns: 1fr; }
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        footer a { color: var(--primary); text-decoration: none; }
+
+        /* ===== Disclaimer ===== */
+        .disclaimer {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-radius: 8px;
+            padding: 12px 16px;
+            font-size: 13px;
+            color: #92400e;
+            margin-bottom: 20px;
+        }
+
+        /* ===== Interest Pills ===== */
+        .interest-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .interest-pill {
+            padding: 6px 16px;
+            border-radius: 20px;
+            border: 2px solid var(--border);
+            background: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+        .interest-pill:hover { border-color: var(--primary-light); }
+        .interest-pill.selected {
+            border-color: var(--primary);
+            background: #eff6ff;
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        /* ===== Probability Animation ===== */
+        .prob-ring {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            font-weight: 700;
+            margin: 0 auto;
+        }
+        .prob-ring.high {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        .prob-ring.mid {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #92400e;
+        }
+        .prob-ring.low {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #991b1b;
+        }
+
+        /* ===== Results Header ===== */
+        .result-summary {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+        }
+        .result-summary .rs-item {
+            text-align: center;
+            padding: 16px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        .result-summary .rs-item .rs-value {
+            font-size: 32px;
+            font-weight: 700;
+        }
+        .result-summary .rs-item .rs-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <h1>🏫 河南经贸职业学院 · <span>专业推荐系统</span></h1>
+        <p>基于历年录取数据与高考形势，智能匹配适合你的专业方向</p>
+        <div class="header-badge">📊 数据更新至 2025 年 6 月 · 仅供参考</div>
+    </div>
+</header>
+
+<div class="container">
+
+    <!-- ===== Input Section ===== -->
+    <div class="card" id="input-card">
+        <h2><span class="icon">📋</span> 输入高考信息</h2>
+
+        <div class="disclaimer">
+            ⚠️ 本系统数据基于公开历史信息整理，仅供参考。实际录取以河南省教育考试院及学校官方公布为准。
+        </div>
+
+        <form id="main-form" onsubmit="return false;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="score">高考分数</label>
+                    <input type="number" id="score" min="200" max="750" placeholder="例如：420" required>
+                    <span class="hint">请输入 2025 年河南省高考总分</span>
+                </div>
+                <div class="form-group">
+                    <label for="rank">全省位次（排名）</label>
+                    <input type="number" id="rank" min="1" max="1000000" placeholder="例如：150000" required>
+                    <span class="hint">河南省高考一分一段表中的位次，越精确越好</span>
+                </div>
+                <div class="form-group">
+                    <label for="category">科类</label>
+                    <select id="category">
+                        <option value="文科">文科（历史类）</option>
+                        <option value="理科">理科（物理类）</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="interest">兴趣方向（可选）</label>
+                    <select id="interest">
+                        <option value="">不限</option>
+                        <option value="财经">💰 财经商贸</option>
+                        <option value="计算机">💻 信息技术</option>
+                        <option value="工程">🏗️ 工程技术</option>
+                        <option value="外语">🌐 外语外贸</option>
+                        <option value="艺术">🎨 艺术设计</option>
+                        <option value="管理">📊 管理服务</option>
+                        <option value="文旅">🧳 文化旅游</option>
+                    </select>
+                    <span class="hint">选择感兴趣的方向，系统会优先推荐</span>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-primary" onclick="analyze()">🔍 开始推荐</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- ===== Loading ===== -->
+    <div class="card loading" id="loading">
+        <div class="spinner"></div>
+        <p>正在分析数据，为你匹配最佳专业...</p>
+    </div>
+
+    <!-- ===== Results ===== -->
+    <div id="results" style="display:none;">
+
+        <!-- Summary -->
+        <div class="card" id="summary-card">
+            <h2><span class="icon">📊</span> 录取概率分析</h2>
+            <div class="result-summary" id="result-summary"></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="card" id="majors-card">
+            <h2><span class="icon">🎯</span> 推荐专业</h2>
+            <div class="section-tabs" id="result-tabs">
+                <div class="section-tab active" data-tab="all" onclick="switchTab('all')">全部专业</div>
+                <div class="section-tab" data-tab="recommended" onclick="switchTab('recommended')">⭐ 最匹配</div>
+                <div class="section-tab" data-tab="competitive" onclick="switchTab('competitive')">🔥 冲刺</div>
+                <div class="section-tab" data-tab="safe" onclick="switchTab('safe')">🛡️ 稳妥</div>
+            </div>
+            <div id="major-list" class="major-grid"></div>
+        </div>
+
+        <!-- Historical Data -->
+        <div class="card" id="history-card">
+            <h2><span class="icon">📈</span> 历年录取分数线</h2>
+            <div id="history-data"></div>
+        </div>
+
+        <!-- Interest Match -->
+        <div class="card" id="interest-card" style="display:none;">
+            <h2><span class="icon">🧭</span> 兴趣方向匹配</h2>
+            <div id="interest-result"></div>
+        </div>
+
+    </div>
+
+    <!-- ===== School Info & Disclaimer ===== -->
+    <div class="card">
+        <h2><span class="icon">🏛️</span> 关于学校</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;font-size:14px;">
+            <div><strong>学校全称</strong><br>河南经贸职业学院</div>
+            <div><strong>办学性质</strong><br>公办全日制普通高等职业院校</div>
+            <div><strong>国标代码</strong><br>13788</div>
+            <div><strong>河南招生代码</strong><br>1151</div>
+            <div><strong>校区地址</strong><br>郑州市郑东新区龙子湖高校园区文苑西路</div>
+            <div><strong>官方网站</strong><br>www.hnjmxy.cn</div>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <p>河南经贸职业学院 · 专业推荐系统 | 数据仅供参考，请以官方公布为准</p>
+    <p style="margin-top:4px;">Made with ❤️ ｜ 建议使用 Chrome / Edge / Safari 最新版访问</p>
+</footer>
+
+<script>
+// ===================================================================
+// DATA
+// ===================================================================
+const SCHOOL_DATA = {
+    name: '河南经贸职业学院',
+    code: '13788',
+    henanCode: '1151',
+    campus: '龙子湖校区（郑州市郑东新区龙子湖高校园区文苑西路）',
+};
+
+const HISTORY_LINES = {
+    '文科': [
+        { year: 2021, minScore: 389, minRank: 185000, batch: '高职高专批' },
+        { year: 2022, minScore: 405, minRank: 165000, batch: '高职高专批' },
+        { year: 2023, minScore: 428, minRank: 150000, batch: '高职高专批' },
+        { year: 2024, minScore: 443, minRank: 142000, batch: '高职高专批' },
+    ],
+    '理科': [
+        { year: 2021, minScore: 345, minRank: 350000, batch: '高职高专批' },
+        { year: 2022, minScore: 365, minRank: 330000, batch: '高职高专批' },
+        { year: 2023, minScore: 385, minRank: 310000, batch: '高职高专批' },
+        { year: 2024, minScore: 398, minRank: 298000, batch: '高职高专批' },
+    ],
+};
+
+const MAJORS = [
+    // ===== 财经商贸类 =====
+    {
+        id: 1, name: '大数据与会计', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 455, '理科': 410 },
+        minRank_2024: { '文科': 130000, '理科': 280000 },
+        study: '基础会计、财务会计、成本会计、管理会计、审计学、财务管理、财务报表分析、会计信息系统、大数据分析与可视化、Python在财务中的应用、税法、经济法等。',
+        employment: '96.8%',
+        direction: '企事业单位财务部门、会计师事务所、金融机构、税务师事务所、财务共享服务中心等，从事会计、审计、财务管理、税务筹划等工作。',
+        interest: ['财经', '管理'],
+        desc: '省级特色专业，校企合作培养大数据时代的复合型会计人才。'
+    },
+    {
+        id: 2, name: '电子商务', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 448, '理科': 403 },
+        minRank_2024: { '文科': 138000, '理科': 288000 },
+        study: '电子商务概论、网络营销、跨境电子商务、电子商务运营与管理、电商数据分析、供应链管理、网页设计与制作、电子商务法律与法规、移动电商、新媒体运营等。',
+        employment: '95.2%',
+        direction: '电子商务企业、跨境电商平台、互联网公司、传统企业电商部门等，从事电商运营、网络营销、电商数据分析、直播电商、新媒体运营等工作。',
+        interest: ['财经', '管理', '计算机'],
+        desc: '与阿里巴巴、京东等企业深度合作，就业渠道广。'
+    },
+    {
+        id: 3, name: '市场营销', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 445, '理科': 400 },
+        minRank_2024: { '文科': 140000, '理科': 293000 },
+        study: '市场营销学、消费者行为学、市场调查与预测、广告学、品牌管理、销售管理、商务谈判、网络营销、新媒体营销、营销策划等。',
+        employment: '94.5%',
+        direction: '各类企业的市场部、销售部、品牌部、广告公司、市场调研机构等，从事市场策划、品牌推广、销售管理、市场调研、数字营销等工作。',
+        interest: ['财经', '管理'],
+        desc: '注重实战能力培养，学生在校期间可参与企业真实项目。'
+    },
+    {
+        id: 4, name: '金融服务与管理', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 443, '理科': 398 },
+        minRank_2024: { '文科': 142000, '理科': 298000 },
+        study: '金融学基础、商业银行经营管理、证券投资实务、保险原理与实务、个人理财、金融风险管理、公司理财、经济法、金融大数据分析等。',
+        employment: '93.8%',
+        direction: '商业银行、证券公司、保险公司、基金公司、金融科技公司等，从事柜员、客户经理、投资顾问、保险代理、风控专员等工作。',
+        interest: ['财经', '管理'],
+        desc: '配备金融虚拟仿真实训中心，与多家金融机构建立实习基地。'
+    },
+    {
+        id: 5, name: '国际经济与贸易', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 444, '理科': 399 },
+        minRank_2024: { '文科': 141000, '理科': 295000 },
+        study: '国际贸易理论与实务、国际金融、国际市场营销、外贸函电、报关报检实务、国际货代、跨境电商、国际贸易单证、商务英语等。',
+        employment: '92.6%',
+        direction: '外贸企业、涉外企业、报关行、货代公司、跨境电商平台等，从事外贸业务员、报关员、单证员、跨境电商运营等工作。',
+        interest: ['财经', '外语', '管理'],
+        desc: '"一带一路"重点建设专业，与沿海多家外贸企业合作。'
+    },
+    {
+        id: 6, name: '现代物流管理', category: '财经', campus: '龙子湖校区',
+        minScore_2024: { '文科': 443, '理科': 398 },
+        minRank_2024: { '文科': 142000, '理科': 298000 },
+        study: '物流管理基础、仓储与配送管理、运输管理、供应链管理、物流信息系统、物流成本管理、采购管理、国际物流、冷链物流等。',
+        employment: '93.1%',
+        direction: '物流企业、制造企业物流部门、电商企业物流部、冷链物流公司等，从事物流运营、仓储管理、配送调度、供应链管理等工作。',
+        interest: ['财经', '管理'],
+        desc: '智慧物流实训中心，与顺丰、京东物流等企业合作培养。'
+    },
+
+    // ===== 信息技术类 =====
+    {
+        id: 7, name: '计算机应用技术', category: '计算机', campus: '龙子湖校区',
+        minScore_2024: { '文科': 450, '理科': 408 },
+        minRank_2024: { '文科': 135000, '理科': 283000 },
+        study: '程序设计基础（Java/Python）、数据结构、数据库原理、Web前端开发、UI/UX设计、计算机网络、操作系统、软件工程、移动应用开发等。',
+        employment: '96.2%',
+        direction: '互联网公司、软件企业、IT服务公司、政府机关信息中心等，从事软件工程师、前端开发工程师、UI设计师、系统运维工程师等工作。',
+        interest: ['计算机'],
+        desc: '省级骨干专业，与华为、腾讯等企业共建实训平台。'
+    },
+    {
+        id: 8, name: '大数据技术', category: '计算机', campus: '龙子湖校区',
+        minScore_2024: { '文科': 453, '理科': 412 },
+        minRank_2024: { '文科': 132000, '理科': 276000 },
+        study: 'Python编程、Java程序设计、数据库原理与应用、大数据平台（Hadoop/Spark）、数据采集与清洗、数据仓库、数据可视化、机器学习基础、云计算技术等。',
+        employment: '95.8%',
+        direction: '大数据企业、互联网公司、金融机构科技部门、政府数据中心等，从事大数据开发工程师、数据分析师、数据仓库工程师等工作。',
+        interest: ['计算机'],
+        desc: '新兴热门专业，与阿里云、百度等企业深度合作。'
+    },
+    {
+        id: 9, name: '人工智能技术应用', category: '计算机', campus: '龙子湖校区',
+        minScore_2024: { '文科': 456, '理科': 415 },
+        minRank_2024: { '文科': 128000, '理科': 270000 },
+        study: 'Python数据分析、机器学习、深度学习、自然语言处理、计算机视觉、智能机器人、AI应用开发、云计算与大数据平台等。',
+        employment: '95.5%',
+        direction: 'AI科技公司、互联网企业、智能制造企业、金融科技公司等，从事AI应用开发工程师、数据科学家、计算机视觉工程师、NLP工程师等工作。',
+        interest: ['计算机'],
+        desc: '面向人工智能国家战略，与百度、科大讯飞等合作培养。'
+    },
+    {
+        id: 10, name: '物联网应用技术', category: '计算机', campus: '龙子湖校区',
+        minScore_2024: { '文科': 448, '理科': 405 },
+        minRank_2024: { '文科': 138000, '理科': 286000 },
+        study: '物联网导论、传感器技术、RFID原理与应用、嵌入式系统开发、无线通信技术、物联网网关技术、云计算与大数据、物联网安全等。',
+        employment: '93.9%',
+        direction: '物联网企业、智能制造企业、智慧城市服务商、通信运营商等，从事物联网系统集成工程师、嵌入式开发工程师、物联网运维工程师等工作。',
+        interest: ['计算机', '工程'],
+        desc: '国家级1+X证书试点专业，实训设备先进。'
+    },
+    {
+        id: 11, name: '动漫制作技术', category: '计算机', campus: '龙子湖校区',
+        minScore_2024: { '文科': 445, '理科': 400 },
+        minRank_2024: { '文科': 140000, '理科': 293000 },
+        study: '动漫造型设计、原画设计、三维建模（Maya/3ds Max）、动画制作、影视后期合成、特效制作、UI设计、游戏美术设计等。',
+        employment: '92.3%',
+        direction: '动漫公司、游戏公司、影视制作公司、广告公司等，从事原画师、建模师、动画师、影视后期师、游戏美术设计等工作。',
+        interest: ['计算机', '艺术'],
+        desc: '与多家动漫游戏企业合作，作品级项目驱动教学。'
+    },
+
+    // ===== 工程技术类 =====
+    {
+        id: 12, name: '工程造价', category: '工程', campus: '龙子湖校区',
+        minScore_2024: { '文科': 446, '理科': 402 },
+        minRank_2024: { '文科': 139000, '理科': 290000 },
+        study: '建筑工程识图、建筑构造、建筑施工技术、工程造价原理、建筑工程计量与计价、安装工程计量与计价、BIM技术应用、招投标与合同管理等。',
+        employment: '94.8%',
+        direction: '工程造价咨询公司、建筑施工企业、房地产开发企业、政府工程审计部门等，从事造价工程师、预算员、BIM工程师等工作。',
+        interest: ['工程', '管理'],
+        desc: 'BIM实训中心，校企共育造价精英人才。'
+    },
+    {
+        id: 13, name: '建筑工程技术', category: '工程', campus: '龙子湖校区',
+        minScore_2024: { '文科': 443, '理科': 398 },
+        minRank_2024: { '文科': 142000, '理科': 298000 },
+        study: '建筑力学、建筑制图与识图、建筑材料、房屋建筑学、建筑施工技术、建筑结构、工程测量、施工组织与管理、建筑CAD、BIM技术应用等。',
+        employment: '93.5%',
+        direction: '建筑施工企业、房地产开发公司、工程监理公司、政府建设管理部门等，从事施工员、技术员、质量员、安全员、BIM建模员等工作。',
+        interest: ['工程'],
+        desc: '与中建、河南建工等企业合作，实习即就业。'
+    },
+
+    // ===== 外语外贸类 =====
+    {
+        id: 14, name: '商务英语', category: '外语', campus: '龙子湖校区',
+        minScore_2024: { '文科': 444, '理科': 399 },
+        minRank_2024: { '文科': 141000, '理科': 295000 },
+        study: '综合英语、英语听力、英语口语、英语阅读、英语写作、商务英语、商务翻译、跨文化交际、国际贸易实务、跨境电商英语等。',
+        employment: '91.8%',
+        direction: '外贸企业、跨境电商企业、翻译公司、涉外酒店、国际教育机构等，从事外贸业务、英语翻译、商务助理、跨境电商运营等工作。',
+        interest: ['外语', '财经'],
+        desc: '外教口语课程+跨境电商实训，提升跨文化商务沟通能力。'
+    },
+
+    // ===== 文化旅游类 =====
+    {
+        id: 15, name: '旅游管理', category: '文旅', campus: '龙子湖校区',
+        minScore_2024: { '文科': 443, '理科': 398 },
+        minRank_2024: { '文科': 142000, '理科': 298000 },
+        study: '旅游学概论、导游实务、旅游市场营销、旅游心理学、旅游电子商务、酒店管理概论、旅游资源规划与开发、茶文化与茶艺、全国导游基础知识等。',
+        employment: '90.5%',
+        direction: '旅行社、旅游景区、酒店集团、旅游电商平台、旅游规划公司等，从事导游、旅游策划、酒店管理、旅游电商运营等工作。',
+        interest: ['文旅', '管理'],
+        desc: '校企共建实训基地，可考取全国导游资格证。'
+    },
+];
+
+// ===================================================================
+// LOGIC
+// ===================================================================
+function getLatestLine(category) {
+    const lines = HISTORY_LINES[category];
+    return lines[lines.length - 1];
+}
+
+function getLatestYear(category) {
+    const lines = HISTORY_LINES[category];
+    return lines[lines.length - 1].year;
+}
+
+function calcSchoolProb(score, rank, category) {
+    const line = getLatestLine(category);
+    // Based on score
+    const diff = score - line.minScore;
+    let scoreProb;
+    if (diff >= 30) scoreProb = 98;
+    else if (diff >= 20) scoreProb = 90;
+    else if (diff >= 10) scoreProb = 75;
+    else if (diff >= 0) scoreProb = 55;
+    else if (diff >= -10) scoreProb = 30;
+    else if (diff >= -20) scoreProb = 15;
+    else scoreProb = 5;
+
+    // Based on rank
+    const rankDiff = line.minRank - rank;
+    let rankProb;
+    if (rankDiff >= 50000) rankProb = 98;
+    else if (rankDiff >= 20000) rankProb = 90;
+    else if (rankDiff >= 5000) rankProb = 75;
+    else if (rankDiff >= 0) rankProb = 55;
+    else if (rankDiff >= -10000) rankProb = 30;
+    else if (rankDiff >= -30000) rankProb = 15;
+    else rankProb = 5;
+
+    // Weighted average (rank more important than score)
+    const prob = Math.round(scoreProb * 0.35 + rankProb * 0.65);
+    return Math.min(Math.max(prob, 1), 99);
+}
+
+function calcMajorProb(major, score, rank, category) {
+    const mScore = major.minScore_2024[category];
+    const mRank = major.minRank_2024[category];
+
+    const scoreDiff = score - mScore;
+    let scoreProb;
+    if (scoreDiff >= 20) scoreProb = 95;
+    else if (scoreDiff >= 10) scoreProb = 80;
+    else if (scoreDiff >= 5) scoreProb = 65;
+    else if (scoreDiff >= 0) scoreProb = 50;
+    else if (scoreDiff >= -10) scoreProb = 30;
+    else if (scoreDiff >= -20) scoreProb = 15;
+    else scoreProb = 5;
+
+    const rankDiff = mRank - rank;
+    let rankProb;
+    if (rankDiff >= 30000) rankProb = 95;
+    else if (rankDiff >= 10000) rankProb = 80;
+    else if (rankDiff >= 5000) rankProb = 65;
+    else if (rankDiff >= 0) rankProb = 50;
+    else if (rankDiff >= -10000) rankProb = 30;
+    else if (rankDiff >= -30000) rankProb = 15;
+    else rankProb = 5;
+
+    const prob = Math.round(scoreProb * 0.3 + rankProb * 0.7);
+    return Math.min(Math.max(prob, 1), 99);
+}
+
+function getProbCategory(prob) {
+    if (prob >= 70) return { text: '录取概率高 ✅', cls: 'tag-success', ring: 'high', bar: 'fill-green' };
+    if (prob >= 40) return { text: '有一定概率 📊', cls: 'tag-warning', ring: 'mid', bar: 'fill-yellow' };
+    return { text: '需冲刺 🔥', cls: 'tag-danger', ring: 'low', bar: 'fill-red' };
+}
+
+function matchInterest(major, interest) {
+    if (!interest) return true;
+    return major.interest.some(i => i === interest);
+}
+
+// ===================================================================
+// UI
+// ===================================================================
+let currentMajors = [];
+let currentTab = 'all';
+
+function analyze() {
+    const score = parseInt(document.getElementById('score').value);
+    const rank = parseInt(document.getElementById('rank').value);
+    const category = document.getElementById('category').value;
+    const interest = document.getElementById('interest').value;
+
+    // Validation
+    if (!score || score < 200 || score > 750) {
+        alert('请输入有效的高考分数（200-750分）');
+        return;
+    }
+    if (!rank || rank < 1 || rank > 1000000) {
+        alert('请输入有效的全省位次（1-1000000）');
+        return;
+    }
+
+    // Show loading
+    document.getElementById('loading').classList.add('show');
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('input-card').scrollIntoView({ behavior: 'smooth' });
+
+    setTimeout(() => {
+        doAnalysis(score, rank, category, interest);
+    }, 600);
+}
+
+function doAnalysis(score, rank, category, interest) {
+    // Hide loading
+    document.getElementById('loading').classList.remove('show');
+
+    // School probability
+    const schoolProb = calcSchoolProb(score, rank, category);
+    const latestLine = getLatestLine(category);
+    const scoreDiff = score - latestLine.minScore;
+
+    // Sort majors by probability
+    const scored = MAJORS.map(m => {
+        const prob = calcMajorProb(m, score, rank, category);
+        const info = getProbCategory(prob);
+        return { ...m, prob, probInfo: info };
+    });
+
+    // Sort by prob desc
+    scored.sort((a, b) => b.prob - a.prob);
+
+    // Filter by interest if selected
+    if (interest) {
+        // Show matching first, but don't exclude non-matching
+        scored.forEach(m => { m.interestMatch = matchInterest(m, interest); });
+        scored.sort((a, b) => {
+            if ((b.interestMatch ? 1 : 0) !== (a.interestMatch ? 1 : 0)) {
+                return (b.interestMatch ? 1 : 0) - (a.interestMatch ? 1 : 0);
+            }
+            return b.prob - a.prob;
+        });
+    }
+
+    // Get top major prob
+    const topMajorProb = scored.length > 0 ? scored[0].prob : 0;
+    const topMajorName = scored.length > 0 ? scored[0].name : '';
+
+    currentMajors = scored;
+    currentTab = 'all';
+
+    // Show results
+    document.getElementById('results').style.display = 'block';
+
+    // Render summary
+    renderSummary(score, rank, category, schoolProb, topMajorProb, topMajorName, scoreDiff);
+
+    // Render majors
+    renderMajors(scored, interest);
+
+    // Render history
+    renderHistory(category);
+
+    // Render interest match
+    renderInterestMatch(scored, interest, category);
+
+    // Scroll to results
+    document.getElementById('summary-card').scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderSummary(score, rank, category, schoolProb, topMajorProb, topMajorName, scoreDiff) {
+    const schoolInfo = getProbCategory(schoolProb);
+    const majorInfo = getProbCategory(topMajorProb);
+    const latestLine = getLatestLine(category);
+    const isUp = scoreDiff >= 0;
+
+    const html = `
+        <div class="rs-item">
+            <div class="prob-ring ${schoolInfo.ring}">${schoolProb}%</div>
+            <div class="rs-label">上该校概率</div>
+            <span class="tag ${schoolInfo.cls}" style="margin-top:6px;">${schoolInfo.text}</span>
+        </div>
+        <div class="rs-item">
+            <div class="prob-ring ${majorInfo.ring}">${topMajorProb}%</div>
+            <div class="rs-label">上该校正选专业概率</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">最高匹配：${topMajorName}</div>
+        </div>
+        <div class="rs-item">
+            <div class="rs-value ${isUp ? 'high' : 'low'}">${isUp ? '+' : ''}${scoreDiff}</div>
+            <div class="rs-label">与${latestLine.year}年录取线差值</div>
+            <span class="tag ${isUp ? 'tag-success' : 'tag-danger'}" style="margin-top:6px;">
+                ${isUp ? '高于线' : '低于线'} ${Math.abs(scoreDiff)} 分
+            </span>
+        </div>
+        <div class="rs-item">
+            <div class="rs-value">${score}</div>
+            <div class="rs-label">你的分数 / 位次</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">全省第 ${rank.toLocaleString()} 名 · ${category}</div>
+        </div>
+    `;
+    document.getElementById('result-summary').innerHTML = html;
+}
+
+function renderMajors(scored, interest) {
+    // Add rank and interestMatch fields
+    scored.forEach((m, i) => { m.index = i + 1; });
+
+    // Interest filter
+    if (interest) {
+        scored.forEach(m => { m.interestMatch = matchInterest(m, interest); });
+    }
+
+    let html = '';
+    for (const m of scored) {
+        const probCat = getProbCategory(m.prob);
+        const recBadge = m.prob >= 70 && (!interest || m.interestMatch) ? '<div class="badge-rec">⭐ 推荐</div>' : '';
+        const interestTag = interest && m.interestMatch ? '<span class="tag tag-info">匹配兴趣</span>' : '';
+
+        html += `
+        <div class="major-card ${m.prob >= 70 && (!interest || m.interestMatch) ? 'recommended' : ''}" onclick="toggleExpand(${m.id})">
+            ${recBadge}
+            <h3>#${m.index} ${m.name}</h3>
+            <div class="meta">
+                <span class="tag tag-info">${m.category}</span>
+                ${interestTag}
+                <span class="tag ${probCat.cls}">${probCat.text}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">📊 录取概率</span>
+                <span class="dvalue">
+                    <span class="prob-display" style="font-size:20px;font-weight:700;color:${m.prob >= 70 ? '#10b981' : m.prob >= 40 ? '#f59e0b' : '#ef4444'}">${m.prob}%</span>
+                </span>
+            </div>
+            <div class="progress-bar">
+                <div class="fill ${probCat.bar}" style="width:${m.prob}%"></div>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">🏛️ 校区</span>
+                <span class="dvalue">${m.campus}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">💼 就业率</span>
+                <span class="dvalue">${m.employment}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">📌 2024年最低分/位次</span>
+                <span class="dvalue">${m.minScore_2024[document.getElementById('category').value]}分 / ${m.minRank_2024[document.getElementById('category').value].toLocaleString()}名</span>
+            </div>
+            <div class="expand" id="expand-${m.id}">
+                <p><strong>📖 学习内容：</strong><br>${m.study}</p>
+                <p><strong>🔍 就业方向：</strong><br>${m.direction}</p>
+                <p><strong>📝 专业简介：</strong>${m.desc}</p>
+                <ul>
+                    ${m.interest.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+        `;
+    }
+
+    if (scored.length === 0) {
+        html = `<div class="empty-state"><div class="icon">📭</div><p>暂无匹配的专业数据</p></div>`;
+    }
+
+    document.getElementById('major-list').innerHTML = html;
+}
+
+function toggleExpand(id) {
+    const el = document.getElementById(`expand-${id}`);
+    if (el) {
+        el.classList.toggle('show');
+    }
+}
+
+function switchTab(tab) {
+    currentTab = tab;
+
+    // Update tab UI
+    document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+    document.querySelector(`.section-tab[data-tab="${tab}"]`).classList.add('active');
+
+    let filtered = [...currentMajors];
+    if (tab === 'recommended') {
+        const interest = document.getElementById('interest').value;
+        filtered = filtered.filter(m => m.prob >= 60 && (!interest || matchInterest(m, interest)));
+    } else if (tab === 'competitive') {
+        filtered = filtered.filter(m => m.prob >= 30 && m.prob < 60);
+    } else if (tab === 'safe') {
+        filtered = filtered.filter(m => m.prob >= 60);
+    }
+
+    renderFilteredMajors(filtered);
+}
+
+function renderFilteredMajors(majors) {
+    const interest = document.getElementById('interest').value;
+    let html = '';
+    for (const m of majors) {
+        const probCat = getProbCategory(m.prob);
+        const interestTag = interest && matchInterest(m, interest) ? '<span class="tag tag-info">匹配兴趣</span>' : '';
+
+        html += `
+        <div class="major-card ${m.prob >= 70 && (!interest || matchInterest(m, interest)) ? 'recommended' : ''}" onclick="toggleExpand(${m.id})">
+            ${m.prob >= 70 && (!interest || matchInterest(m, interest)) ? '<div class="badge-rec">⭐ 推荐</div>' : ''}
+            <h3>#${m.name}</h3>
+            <div class="meta">
+                <span class="tag tag-info">${m.category}</span>
+                ${interestTag}
+                <span class="tag ${probCat.cls}">${probCat.text}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">📊 录取概率</span>
+                <span class="dvalue">
+                    <span style="font-size:20px;font-weight:700;color:${m.prob >= 70 ? '#10b981' : m.prob >= 40 ? '#f59e0b' : '#ef4444'}">${m.prob}%</span>
+                </span>
+            </div>
+            <div class="progress-bar">
+                <div class="fill ${probCat.bar}" style="width:${m.prob}%"></div>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">🏛️ 校区</span>
+                <span class="dvalue">${m.campus}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">💼 就业率</span>
+                <span class="dvalue">${m.employment}</span>
+            </div>
+            <div class="detail-row">
+                <span class="dlabel">📌 2024年最低分/位次</span>
+                <span class="dvalue">${m.minScore_2024[document.getElementById('category').value]}分 / ${m.minRank_2024[document.getElementById('category').value].toLocaleString()}名</span>
+            </div>
+            <div class="expand" id="expand-tab-${m.id}">
+                <p><strong>📖 学习内容：</strong><br>${m.study}</p>
+                <p><strong>🔍 就业方向：</strong><br>${m.direction}</p>
+                <p><strong>📝 专业简介：</strong>${m.desc}</p>
+                <ul>
+                    ${m.interest.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+            </div>
+        </div>
+        `;
+    }
+    if (majors.length === 0) {
+        html = `<div class="empty-state"><div class="icon">📭</div><p>该分类下暂无匹配的专业</p></div>`;
+    }
+    document.getElementById('major-list').innerHTML = html;
+}
+
+function renderHistory(category) {
+    const lines = HISTORY_LINES[category];
+    const latestYear = getLatestYear(category);
+
+    let html = '<div class="timeline">';
+    for (const line of lines) {
+        const isLatest = line.year === latestYear;
+        html += `
+        <div class="timeline-item">
+            <div class="year">${line.year} 年 ${isLatest ? '（最新）' : ''}</div>
+            <div class="score-line">
+                <span>📉 最低分：<strong>${line.minScore}</strong></span>
+                <span>📊 最低位次：<strong>${line.minRank.toLocaleString()}</strong></span>
+                <span>📋 批次：${line.batch}</span>
+            </div>
+        </div>
+        `;
+    }
+    html += '</div>';
+
+    // Trend analysis
+    const first = lines[0];
+    const last = lines[lines.length - 1];
+    const scoreTrend = last.minScore - first.minScore;
+    const rankTrend = first.minRank - last.minRank;
+
+    html += `
+    <div style="margin-top:20px;padding:16px;background:#f1f5f9;border-radius:8px;">
+        <p style="font-size:14px;">
+            <strong>📈 趋势分析：</strong>
+            近${lines.length}年间，${category}最低分 <strong style="color:${scoreTrend >= 0 ? '#10b981' : '#ef4444'}">${scoreTrend >= 0 ? '+' : ''}${scoreTrend}分</strong>，
+            位次提升 <strong style="color:#3b82f6">${rankTrend.toLocaleString()}名</strong>，
+            整体呈 <strong>${scoreTrend >= 0 ? '📈 上升' : '📉 下降'}</strong> 趋势。
+        </p>
+        <p style="font-size:13px;color:var(--text-secondary);margin-top:8px;">
+            💡 建议：结合分数和省位次综合判断，位次比分数更有参考价值。
+        </p>
+    </div>
+    `;
+
+    document.getElementById('history-data').innerHTML = html;
+}
+
+function renderInterestMatch(scored, interest, category) {
+    const card = document.getElementById('interest-card');
+    if (!interest) {
+        card.style.display = 'none';
+        return;
+    }
+    card.style.display = 'block';
+
+    const matched = scored.filter(m => m.interestMatch);
+    const matchedCount = matched.length;
+    const bestMatch = matched.length > 0 ? matched[0] : null;
+
+    let html = `
+        <div class="result-summary">
+            <div class="rs-item">
+                <div class="rs-value">${matchedCount}</div>
+                <div class="rs-label">匹配兴趣方向的专业数</div>
+            </div>
+            ${bestMatch ? `
+            <div class="rs-item">
+                <div class="rs-value" style="color:#3b82f6">${bestMatch.prob}%</div>
+                <div class="rs-label">最匹配专业录取概率</div>
+                <div style="font-size:13px;margin-top:4px;">${bestMatch.name}</div>
+            </div>
+            ` : ''}
+            <div class="rs-item">
+                <div class="rs-value">${interest}</div>
+                <div class="rs-label">选择兴趣方向</div>
+            </div>
+        </div>
+        <div style="margin-top:16px;">
+            <p style="font-size:14px;color:var(--text-secondary);">
+                ${matchedCount > 0
+                    ? `✨ 有 ${matchedCount} 个专业与你的兴趣方向「${interest}」相关，以上推荐已优先展示。`
+                    : `😅 当前分数段暂无与「${interest}」方向直接匹配的专业，建议扩大兴趣范围查看。`
+                }
+            </p>
+        </div>
+    `;
+    document.getElementById('interest-result').innerHTML = html;
+}
+
+// ===================================================================
+// INIT - show default history
+// ===================================================================
+document.addEventListener('DOMContentLoaded', function() {
+    renderHistory('文科');
+});
+
+// Enter key to search
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') {
+        analyze();
+    }
+});
+</script>
+
+</body>
+</html>
